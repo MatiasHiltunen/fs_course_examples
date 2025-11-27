@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <script>
+
+        function init() {
+
+            const form = document.getElementById("login-form")
+
+            form.addEventListener("submit", (event) => {
+
+                event.preventDefault()
+
+                const formData = new FormData(form);
+                const data = new URLSearchParams();
+                for (const pair of formData) {
+                    data.append(pair[0], pair[1]);
+                }
+
+                fetch("http://127.0.0.1:8000/token", {
+                    method: "POST",
+                    body: data,
+                    headers: {
+                        "Content-Type": "application/x-www-form-urlencoded"
+                    }
+                }).then(res => {
+                    return res.json()
+                }).then(data => {
+                    console.log(data)
+                })
+
+
+            })
+
+
+        }
+
+        document.addEventListener("DOMContentLoaded", init)
+
+
+    </script>
+</head>
+
+<body>
+    <form id="login-form">
+        <label for="username">Käyttäjänimi</label>
+        <input name="username" type="text">
+        <label for="username">Salasana</label>
+        <input name="password" type="password">
+
+        <button>Kirjaudu</button>
+    </form>
+</body>
+
+</html>

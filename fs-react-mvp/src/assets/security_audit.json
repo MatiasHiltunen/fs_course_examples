@@ -1,0 +1,38 @@
+[
+    {
+        "title": "Yleisilme",
+        "description": "Onko yleisilme siisti? Onko katselmoinneissa turvallisuushavaintoja? Onko havaittuihin poikkeamiin reagoitu?"
+    },
+    {
+        "title": "Turvallisuusohjeistukset",
+        "description": "Onko ohjeistukset saatavilla ja ajantasaiset? Noudatetaanko annettuja ohjeita?"
+    },
+    {
+        "title": "Toiminnan riskiarviointi",
+        "description": "Onko riskiarviointi ajantasalla ja onko toiminnan riskiä mahdollisuus pienentää?"
+    },
+    {
+        "title": "Suojavarusteet",
+        "description": "Onko henkilökohtaiset suojavarusteet tunnistettu ja saatavilla? Käytetäänkö niitä?"
+    },
+    {
+        "title": "Ensiapu- ja palosammuttimet",
+        "description": "Onko ensiaputarvikkeet ja palosammuttimet käytettävissä ja ajan tasalla?"
+    },
+    {
+        "title": "Kemikaalien hallinta",
+        "description": "Onko kemikaaliluettelot ajan tasalla? Säilytetäänkö kemikaalit asianmukaisesti? Onko varoitusmerkit ja käyttöturvatiedotteet saatavilla?"
+    },
+    {
+        "title": "Räjähdyssuoja-arviointi",
+        "description": "Käsitelläänkö tilassa kemikaaleja tai pölyjä? Onko räjähdyssuoja-arviointi ajantasalla?"
+    },
+    {
+        "title": "Säteilyturvallisuusdokumentit",
+        "description": "Onko säteilyturvallisuusohjeet ja luvat ajantasalla?"
+    },
+    {
+        "title": "Turvallisuushavainnot",
+        "description": "Onko tilasta tullut turvallisuushavaintoja? Onko korjaavat toimenpiteet tehty?"
+    }
+]

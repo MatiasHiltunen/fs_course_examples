@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Chat</title>
+    </head>
+    <body>
+        <h1>WebSocket Chat</h1>
+        <h2>Sinun ID: <span id="ws-id"></span></h2>
+        <form action="" onsubmit="sendMessage(event)">
+            <input type="text" id="messageText" autocomplete="off"/>
+            <button>Lähetä</button>
+        </form>
+        <ul id='messages'>
+        </ul>
+        <script>
+            const WS_BASE_URL = "ws://localhost:8000"
+            // Asetetaan oletus ID:ksi käyttäjälle esim. aikaleima
+            let client_id = Date.now()
+ 
+            document.querySelector("#ws-id").textContent = client_id;
+
+            // Muodostetaan WebSocket yhteys, 
+            const ws = new WebSocket(`${WS_BASE_URL}/ws/${client_id}`);
+            
+            // Kuunnellaan palvelimen lähettämiä tapahtumia, tässä tapauksessa chat viestejä
+            ws.onmessage = (event) => {
+                // event.data sisältää WebSocketin kautta saadun datan.
+                // Tässä tapauksessa data on pelkkä string, se voi kuitenkin olla esim. JSON tyyppinen vastaus myös.
+                
+                const messages = document.getElementById('messages')
+                const message = document.createElement('li')
+                const content = document.createTextNode(event.data)
+                message.appendChild(content)
+                messages.appendChild(message)
+            };
+
+            function sendMessage(event) {
+                const input = document.getElementById("messageText")
+                // Lähetetään viesti käyttäjälle
+                ws.send(input.value)
+                input.value = ''
+                event.preventDefault()
+            }
+        </script>
+    </body>
+</html>
