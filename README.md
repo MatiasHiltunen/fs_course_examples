@@ -1,4 +1,4 @@
-# List of various examples for FullStack Course
+# List of various examples for the FullStack Study Module
 
 To clone single example use the folder name like this:
 
